@@ -21,7 +21,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="hero-btn">Create free account</a>
-            <a href="#features" class="hero-btn">See how it works</a>
+            <button type="button" class="hero-btn" id="video-open">See how it works</button>
         </div>
     </div>
     <div class="dash">
@@ -51,6 +51,13 @@
     </div>
 </section>
 
+<dialog id="video-modal" class="video-modal" data-video="https://www.youtube-nocookie.com/embed/jNQXAC9IVRw">
+    <div class="video-modal-body">
+        <button type="button" class="video-modal-close" id="video-close" aria-label="Close video">&times;</button>
+        <iframe id="video-frame" title="How Spendly works" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+</dialog>
+
 <section class="features">
     <div class="features-inner">
         <div class="feature-card">
@@ -79,4 +86,32 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var modal = document.getElementById('video-modal');
+    var frame = document.getElementById('video-frame');
+
+    document.getElementById('video-open').addEventListener('click', function () {
+        frame.src = modal.dataset.video + '?autoplay=1&rel=0';
+        modal.showModal();
+    });
+
+    document.getElementById('video-close').addEventListener('click', function () {
+        modal.close();
+    });
+
+    // Backdrop clicks target the <dialog> itself, not its content.
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.close();
+    });
+
+    // Fires on every close path (button, backdrop, Esc); clearing src stops playback.
+    modal.addEventListener('close', function () {
+        frame.src = '';
+    });
+})();
+</script>
 {% endblock %}
